@@ -1,0 +1,274 @@
+:root {
+  --bg: #f4f4f5;
+  --paper: #fff;
+  --soft: #fafafa;
+  --ink: #18181b;
+  --muted: #52525b;
+  --line: #d4d4d8;
+  --accent: #2563eb;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font: 14px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+  padding: 20px 14px;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+.sheet {
+  max-width: 720px;
+  margin: 0 auto;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 24px 28px;
+}
+
+/* Header & Navigation */
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-bottom: 14px;
+  margin-bottom: 22px;
+  border-bottom: 2px solid var(--ink);
+}
+
+.brand {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.brand:hover {
+  text-decoration: none;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+nav a {
+  color: var(--muted);
+  font-weight: 500;
+  padding: 2px 0;
+  border-bottom: 2px solid transparent;
+}
+
+nav a:hover,
+nav a[aria-current="page"] {
+  color: var(--ink);
+  border-bottom-color: var(--accent);
+  text-decoration: none;
+}
+
+/* Page Title & Buttons */
+.head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+h1 {
+  font-size: 22px;
+  line-height: 1.25;
+}
+
+h2 {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  background: var(--soft);
+  border: 1px solid var(--line);
+  border-bottom: 0;
+  padding: 7px 12px;
+  margin-top: 18px;
+}
+
+.sub {
+  color: var(--muted);
+  font-size: 13.5px;
+  margin-top: 2px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.btn {
+  display: inline-block;
+  padding: 7px 14px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  color: #fff;
+  background: var(--accent);
+  border: 1px solid var(--accent);
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.btn:hover {
+  opacity: .9;
+  text-decoration: none;
+}
+
+.btn-light {
+  color: var(--ink);
+  background: var(--paper);
+  border-color: var(--line);
+}
+
+.btn-light:hover {
+  border-color: var(--ink);
+}
+
+/* Form Tables & Boxes */
+.form,
+.box {
+  width: 100%;
+  border-collapse: collapse;
+  border: 1px solid var(--line);
+  font-size: 13.5px;
+}
+
+.box {
+  padding: 10px 12px;
+}
+
+.form th,
+.form td {
+  border: 1px solid var(--line);
+  padding: 8px 12px;
+  text-align: left;
+  vertical-align: top;
+}
+
+.form th {
+  background: var(--soft);
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.form.kv th {
+  width: 32%;
+  color: var(--muted);
+}
+
+.bar {
+  display: inline-block;
+  width: 90px;
+  height: 7px;
+  background: #e4e4e7;
+  border-radius: 4px;
+  vertical-align: middle;
+  margin-right: 8px;
+  overflow: hidden;
+}
+
+.bar i {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+}
+
+/* Declaration & Footer */
+.sign {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 24px;
+  font-size: 13px;
+}
+
+.sig-line {
+  min-width: 140px;
+  text-align: center;
+  border-top: 1px solid var(--ink);
+  padding-top: 4px;
+  font-weight: 600;
+}
+
+.footer {
+  margin-top: 22px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  text-align: center;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* Mobile */
+@media (max-width: 560px) {
+  body {
+    padding: 10px 8px;
+  }
+
+  .sheet {
+    padding: 18px 14px;
+  }
+
+  .form.kv th {
+    width: 40%;
+  }
+
+  .form th,
+  .form td {
+    padding: 7px 9px;
+    font-size: 13px;
+  }
+}
+
+/* Print */
+@media print {
+  body {
+    background: #fff;
+    padding: 0;
+  }
+
+  .sheet {
+    max-width: none;
+    border: 0;
+    border-radius: 0;
+    padding: 0;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .bar,
+  .bar i,
+  h2,
+  .form th {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
